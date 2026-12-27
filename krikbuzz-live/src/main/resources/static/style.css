@@ -1,0 +1,1174 @@
+/* =========================================================
+   Krikbuzz Live — Broadcast Stadium Theme
+   ========================================================= */
+
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap");
+
+:root {
+  /* Surfaces */
+  --bg: #080d12;
+  --bg-elevated: #0e161e;
+  --panel: #111b24;
+  --panel-2: #15222d;
+  --panel-hover: #192936;
+  --border: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.14);
+
+  /* Text */
+  --text: #f1f5f9;
+  --text-soft: #cbd5e1;
+  --muted: #8496a8;
+
+  /* Broadcast accents */
+  --accent: #00c988;       /* Pitch emerald */
+  --accent-strong: #00e098;
+  --accent-dim: rgba(0, 201, 136, 0.14);
+  --live: #ff3b5c;         /* Live / Wicket crimson */
+  --live-dim: rgba(255, 59, 92, 0.15);
+  --four: #22c55e;         /* Boundary 4 */
+  --six: #38bdf8;          /* Maximum 6 */
+  --gold: #f5b82e;         /* Rank #1 / Highlights */
+  --silver: #cbd5e1;
+  --bronze: #d9824c;
+  --ai: #2dd4bf;           /* AI assistant accent */
+
+  /* Radii & Shadows */
+  --radius-sm: 10px;
+  --radius: 16px;
+  --radius-lg: 22px;
+  --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.28);
+  --shadow: 0 12px 34px rgba(0, 0, 0, 0.42);
+  --shadow-glow: 0 0 28px rgba(0, 201, 136, 0.2);
+
+  /* Sizing */
+  --max-w: 1220px;
+  --transition: 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Reset & Base */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html {
+  color-scheme: dark;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    Roboto, sans-serif;
+  color: var(--text);
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(900px 420px at 15% -5%, rgba(0, 201, 136, 0.12), transparent 60%),
+    radial-gradient(800px 380px at 88% 0%, rgba(56, 189, 248, 0.08), transparent 60%),
+    linear-gradient(180deg, #0b1218 0%, #080d12 45%, #070b0f 100%);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+/* Custom sleek scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.16) transparent;
+}
+*::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+*::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+}
+*::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.28);
+}
+
+/* =========================================================
+   Buttons & Inputs
+   ========================================================= */
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  appearance: none;
+  border: 1px solid var(--border-strong);
+  background: var(--panel-2);
+  color: var(--text);
+  padding: 0.62rem 1rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  transition:
+    background var(--transition),
+    border-color var(--transition),
+    transform var(--transition),
+    box-shadow var(--transition),
+    color var(--transition);
+}
+
+button:hover:not(:disabled) {
+  background: var(--panel-hover);
+  border-color: rgba(255, 255, 255, 0.24);
+  transform: translateY(-1px);
+}
+
+button:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+button:focus-visible,
+input:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+button.primary {
+  background: linear-gradient(135deg, #00d08a 0%, #00a972 100%);
+  color: #03150e;
+  border-color: transparent;
+  font-weight: 700;
+  box-shadow: 0 6px 20px rgba(0, 201, 136, 0.25);
+}
+
+button.primary:hover:not(:disabled) {
+  background: linear-gradient(135deg, #1ae69f 0%, #00ba7e 100%);
+  border-color: transparent;
+  box-shadow: 0 8px 26px rgba(0, 201, 136, 0.36);
+}
+
+button.wide {
+  width: 100%;
+  padding: 0.78rem 1rem;
+}
+
+input {
+  width: 100%;
+  min-width: 0;
+  padding: 0.7rem 0.92rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: rgba(6, 11, 16, 0.72);
+  color: var(--text);
+  font-size: 0.92rem;
+  transition:
+    border-color var(--transition),
+    background var(--transition),
+    box-shadow var(--transition);
+}
+
+input::placeholder {
+  color: var(--muted);
+}
+
+input:hover {
+  border-color: rgba(255, 255, 255, 0.22);
+}
+
+input:focus {
+  outline: none;
+  background: rgba(6, 11, 16, 0.94);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(0, 201, 136, 0.18);
+}
+
+.muted {
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin: 0;
+}
+
+/* =========================================================
+   Header
+   ========================================================= */
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.85rem max(1.25rem, calc((100% - var(--max-w)) / 2));
+  background: rgba(8, 13, 18, 0.82);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 1.25rem;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  color: #fff;
+  user-select: none;
+  white-space: nowrap;
+}
+
+/* Cricket ball emblem */
+.brand::before {
+  content: "";
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background:
+    radial-gradient(circle at 32% 28%, #ff7b8f 0%, #e11d48 45%, #7f1027 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.18),
+    0 0 14px rgba(255, 59, 92, 0.42);
+  position: relative;
+}
+
+.brand span {
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.22rem 0.52rem;
+  border-radius: 999px;
+  color: #03150e;
+  background: linear-gradient(135deg, #1ae69f, var(--accent));
+  box-shadow: 0 0 14px rgba(0, 201, 136, 0.35);
+}
+
+#account {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+#account button {
+  padding: 0.5rem 0.9rem;
+  font-size: 0.85rem;
+  border-radius: 999px;
+}
+
+#who {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.4rem 0.85rem;
+  border-radius: 999px;
+  background: var(--accent-dim);
+  border: 1px solid rgba(0, 201, 136, 0.3);
+  color: var(--accent-strong);
+  font-size: 0.84rem;
+  font-weight: 600;
+  max-width: 210px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#who::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent-strong);
+  flex-shrink: 0;
+}
+
+#who:empty {
+  display: none;
+}
+
+/* =========================================================
+   Main Layout Container
+   ========================================================= */
+
+main {
+  width: min(100% - 2rem, var(--max-w));
+  margin: 1.4rem auto 3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+/* =========================================================
+   Hero Scorecard (Stadium Broadcast Banner)
+   ========================================================= */
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  padding: 1.6rem 1.85rem;
+  background:
+    radial-gradient(600px 260px at 50% -15%, rgba(0, 201, 136, 0.2), transparent 70%),
+    radial-gradient(420px 220px at 95% 110%, rgba(56, 189, 248, 0.14), transparent 70%),
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.015) 0 46px,
+      transparent 46px 92px
+    ),
+    linear-gradient(145deg, #10202a 0%, #0d171f 55%, #0a1218 100%);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  box-shadow: var(--shadow), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+/* Subtle pitch stripe bottom edge */
+.hero::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--accent) 30%,
+    var(--six) 70%,
+    transparent 100%
+  );
+  opacity: 0.75;
+}
+
+.score {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: auto auto 1fr;
+  grid-template-areas:
+    "teams teams state"
+    "runs  runs  runs"
+    "overs rr    rr"
+    "over  over  over";
+  align-items: center;
+  gap: 0.55rem 0.9rem;
+}
+
+.teams {
+  grid-area: teams;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: clamp(0.95rem, 2vw, 1.15rem);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+.teams b {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding: 0.22rem 0.5rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--border);
+}
+
+#state {
+  grid-area: state;
+  justify-self: end;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.34rem 0.78rem;
+  border-radius: 999px;
+  background: var(--live-dim);
+  border: 1px solid rgba(255, 59, 92, 0.38);
+  color: #ff8599;
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+#state::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--live);
+  box-shadow: 0 0 10px var(--live);
+  animation: livePulse 1.6s ease-in-out infinite;
+}
+
+@keyframes livePulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(255, 59, 92, 0.65);
+  }
+  50% {
+    opacity: 0.65;
+    transform: scale(0.88);
+    box-shadow: 0 0 0 7px rgba(255, 59, 92, 0);
+  }
+}
+
+#runs {
+  grid-area: runs;
+  font-size: clamp(2.8rem, 7vw, 4.6rem);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+  margin-top: 0.25rem;
+  color: #ffffff;
+  text-shadow: 0 4px 28px rgba(0, 201, 136, 0.2);
+}
+
+#overs,
+#rr {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  padding: 0.32rem 0.72rem;
+  border-radius: 999px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--border);
+  color: var(--text-soft);
+}
+
+#overs {
+  grid-area: overs;
+}
+
+#rr {
+  grid-area: rr;
+  color: var(--accent-strong);
+  background: var(--accent-dim);
+  border-color: rgba(0, 201, 136, 0.26);
+}
+
+/* This Over ball tracker */
+#thisOver {
+  grid-area: over;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.65rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--border);
+  min-height: 1rem;
+}
+
+#thisOver:empty {
+  display: none;
+}
+
+#thisOver:not(:empty)::before {
+  content: "THIS OVER";
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+  margin-right: 0.35rem;
+}
+
+#thisOver > * {
+  min-width: 34px;
+  height: 34px;
+  padding: 0 0.45rem;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.82rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #fff;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  animation: ballPop 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Optional semantic classes if app.js sets them on ball chips */
+#thisOver > .dot,
+#thisOver > .b0 {
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--muted);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+#thisOver > .four,
+#thisOver > .b4,
+#thisOver > [data-val="4"],
+#thisOver > [data-runs="4"] {
+  background: linear-gradient(135deg, #22c55e, #15803d);
+  border-color: #4ade80;
+  color: #03150b;
+  box-shadow: 0 0 14px rgba(34, 197, 94, 0.38);
+}
+
+#thisOver > .six,
+#thisOver > .b6,
+#thisOver > [data-val="6"],
+#thisOver > [data-runs="6"] {
+  background: linear-gradient(135deg, #38bdf8, #0284c7);
+  border-color: #7dd3fc;
+  color: #04131d;
+  box-shadow: 0 0 14px rgba(56, 189, 248, 0.4);
+}
+
+#thisOver > .wicket,
+#thisOver > .w,
+#thisOver > .out,
+#thisOver > [data-val="W"],
+#thisOver > [data-wicket="true"] {
+  background: linear-gradient(135deg, #ff4d6d, #be123c);
+  border-color: #ff8599;
+  color: #ffffff;
+  box-shadow: 0 0 16px rgba(255, 59, 92, 0.48);
+}
+
+#thisOver > .extra,
+#thisOver > .wide,
+#thisOver > .nb {
+  background: rgba(245, 184, 46, 0.18);
+  border-color: rgba(245, 184, 46, 0.48);
+  color: #fcd34d;
+  border-radius: 999px;
+}
+
+@keyframes ballPop {
+  from {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* =========================================================
+   Main Bento Grid
+   ========================================================= */
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 1.15rem;
+  align-items: stretch;
+}
+
+.panel {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  padding: 1.2rem 1.25rem;
+  border-radius: var(--radius);
+  background: linear-gradient(180deg, rgba(20, 31, 41, 0.96) 0%, rgba(14, 22, 30, 0.98) 100%);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+/* Desktop placement matching HTML order:
+   1. Commentary (.feed)  2. Predict  3. Leaderboard  4. Fan chat  5. Ask */
+.grid > .feed {
+  grid-column: 1 / span 7;
+  grid-row: 1 / span 2;
+}
+
+.grid > .panel:nth-child(2) {
+  grid-column: 8 / span 5;
+  grid-row: 1;
+}
+
+.grid > .panel:nth-child(3) {
+  grid-column: 8 / span 5;
+  grid-row: 2;
+}
+
+.grid > .chat {
+  grid-column: 1 / span 7;
+  grid-row: 3;
+}
+
+.grid > .ask {
+  grid-column: 8 / span 5;
+  grid-row: 3;
+}
+
+.panelhead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.panelhead h2 {
+  margin: 0;
+  font-size: 0.98rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.panelhead h2::before {
+  content: "";
+  width: 4px;
+  height: 16px;
+  border-radius: 999px;
+  background: var(--accent);
+}
+
+.panelhead span {
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.24rem 0.56rem;
+  border-radius: 999px;
+  color: var(--muted);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+/* =========================================================
+   Commentary Feed
+   ========================================================= */
+
+.balls {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  flex: 1;
+  min-height: 280px;
+  max-height: 520px;
+  overflow-y: auto;
+  padding-right: 0.3rem;
+}
+
+.balls > *:not(.muted) {
+  padding: 0.78rem 0.92rem;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid var(--border);
+  border-left: 3px solid rgba(255, 255, 255, 0.18);
+  font-size: 0.92rem;
+  line-height: 1.48;
+  color: var(--text-soft);
+  transition: background var(--transition), border-color var(--transition);
+}
+
+.balls > *:not(.muted):hover {
+  background: rgba(255, 255, 255, 0.055);
+}
+
+/* Highlight latest delivery */
+.balls > *:first-child:not(.muted) {
+  background: linear-gradient(90deg, rgba(0, 201, 136, 0.1), rgba(255, 255, 255, 0.03));
+  border-color: rgba(0, 201, 136, 0.22);
+  border-left-color: var(--accent);
+  color: #fff;
+}
+
+/* Event highlight classes if used by app.js */
+.balls > .four,
+.balls > .b4 {
+  border-left-color: var(--four);
+}
+
+.balls > .six,
+.balls > .b6 {
+  border-left-color: var(--six);
+}
+
+.balls > .wicket,
+.balls > .w,
+.balls > .out {
+  border-left-color: var(--live);
+  background: linear-gradient(90deg, rgba(255, 59, 92, 0.12), rgba(255, 255, 255, 0.03));
+}
+
+.balls > .muted {
+  margin: auto;
+  text-align: center;
+  padding: 2.5rem 1rem;
+}
+
+.balls b,
+.balls strong {
+  color: #fff;
+  font-variant-numeric: tabular-nums;
+}
+
+/* =========================================================
+   Predict Next Over
+   ========================================================= */
+
+#predictInfo {
+  font-size: 0.88rem;
+  line-height: 1.45;
+}
+
+.buckets {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+
+.buckets button {
+  padding: 0.9rem 0.5rem;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-strong);
+  color: var(--text);
+  position: relative;
+}
+
+.buckets button::after {
+  content: "RUNS";
+  display: block;
+  margin-top: 0.15rem;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+}
+
+.buckets button:hover:not(:disabled) {
+  background: var(--accent-dim);
+  border-color: rgba(0, 201, 136, 0.45);
+  color: #fff;
+}
+
+/* Support any active-state convention in app.js */
+.buckets button.active,
+.buckets button.selected,
+.buckets button.is-selected,
+.buckets button[aria-pressed="true"],
+.buckets button[data-selected="true"] {
+  background: linear-gradient(135deg, rgba(0, 201, 136, 0.24), rgba(0, 201, 136, 0.1));
+  border-color: var(--accent-strong);
+  color: #ffffff;
+  box-shadow: 0 0 0 1px var(--accent), var(--shadow-glow);
+}
+
+.buckets button.active::after,
+.buckets button.selected::after,
+.buckets button.is-selected::after,
+.buckets button[aria-pressed="true"]::after,
+.buckets button[data-selected="true"]::after {
+  color: var(--accent-strong);
+}
+
+#predictMsg {
+  font-size: 0.85rem;
+  min-height: 0;
+  color: var(--accent-strong);
+}
+
+#predictMsg:empty {
+  display: none;
+}
+
+/* =========================================================
+   Leaderboard
+   ========================================================= */
+
+#leaderboard {
+  list-style: none;
+  counter-reset: rank;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  max-height: 250px;
+  overflow-y: auto;
+  padding-right: 0.2rem;
+}
+
+#leaderboard li {
+  counter-increment: rank;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.62rem 0.8rem;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid var(--border);
+  font-size: 0.9rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+}
+
+#leaderboard li:not(.muted)::before {
+  content: counter(rank);
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.78rem;
+  font-weight: 800;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text-soft);
+}
+
+#leaderboard li:nth-child(1):not(.muted) {
+  background: linear-gradient(90deg, rgba(245, 184, 46, 0.14), rgba(255, 255, 255, 0.03));
+  border-color: rgba(245, 184, 46, 0.32);
+}
+#leaderboard li:nth-child(1):not(.muted)::before {
+  background: linear-gradient(135deg, #fde047, var(--gold));
+  color: #271a00;
+}
+
+#leaderboard li:nth-child(2):not(.muted)::before {
+  background: linear-gradient(135deg, #f1f5f9, #94a3b8);
+  color: #0f172a;
+}
+
+#leaderboard li:nth-child(3):not(.muted)::before {
+  background: linear-gradient(135deg, #f0ab7d, var(--bronze));
+  color: #241005;
+}
+
+#leaderboard li.muted {
+  justify-content: center;
+  color: var(--muted);
+  font-weight: 500;
+  padding: 1.4rem 0.8rem;
+  background: transparent;
+  border-style: dashed;
+}
+
+#leaderboard li.muted::before {
+  display: none;
+}
+
+/* =========================================================
+   Fan Chat
+   ========================================================= */
+
+.messages {
+  flex: 1;
+  min-height: 210px;
+  max-height: 270px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.75rem;
+  border-radius: 12px;
+  background: rgba(6, 11, 16, 0.55);
+  border: 1px solid var(--border);
+}
+
+.messages:empty::before {
+  content: "No messages yet — cheer for your team!";
+  margin: auto;
+  color: var(--muted);
+  font-size: 0.88rem;
+  text-align: center;
+}
+
+.messages > * {
+  padding: 0.55rem 0.78rem;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  font-size: 0.89rem;
+  line-height: 1.42;
+  word-wrap: break-word;
+  overflow-wrap: anywhere;
+  color: var(--text-soft);
+}
+
+.messages b,
+.messages strong {
+  color: var(--accent-strong);
+  font-weight: 700;
+  margin-right: 0.35rem;
+}
+
+#chatForm,
+#askForm {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+#chatForm button,
+#askForm button {
+  flex-shrink: 0;
+  padding: 0.7rem 1.1rem;
+}
+
+/* =========================================================
+   Ask the Match (AI Assistant)
+   ========================================================= */
+
+.ask {
+  background:
+    radial-gradient(360px 180px at 100% 0%, rgba(45, 212, 191, 0.12), transparent 70%),
+    linear-gradient(180deg, rgba(19, 31, 41, 0.98) 0%, rgba(12, 20, 27, 0.99) 100%);
+  border-color: rgba(45, 212, 191, 0.22);
+}
+
+.ask .panelhead h2::before {
+  background: var(--ai);
+}
+
+.ask .panelhead span {
+  color: var(--ai);
+  background: rgba(45, 212, 191, 0.12);
+  border-color: rgba(45, 212, 191, 0.3);
+}
+
+#answer {
+  margin: 0;
+  padding: 0.88rem 0.96rem;
+  border-radius: 12px;
+  background: rgba(45, 212, 191, 0.07);
+  border: 1px solid rgba(45, 212, 191, 0.22);
+  color: var(--text);
+  font-size: 0.91rem;
+  line-height: 1.55;
+  flex: 1;
+}
+
+#answer:empty {
+  display: none;
+}
+
+/* =========================================================
+   Auth Dialog
+   ========================================================= */
+
+#authDialog {
+  width: min(calc(100% - 2rem), 410px);
+  padding: 1.65rem 1.55rem 1.45rem;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-strong);
+  background:
+    radial-gradient(320px 150px at 50% 0%, rgba(0, 201, 136, 0.14), transparent 70%),
+    #101922;
+  color: var(--text);
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.68);
+  position: relative;
+}
+
+#authDialog[open] {
+  animation: dialogIn 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#authDialog::backdrop {
+  background: rgba(4, 8, 12, 0.72);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+@keyframes dialogIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+#authDialog .close {
+  position: absolute;
+  top: 0.95rem;
+  right: 0.95rem;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+  background: rgba(255, 255, 255, 0.06);
+  border-color: var(--border);
+  color: var(--muted);
+}
+
+#authDialog .close:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+#authTitle {
+  margin: 0 0 1.15rem;
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #fff;
+}
+
+#authForm {
+  display: flex;
+  flex-direction: column;
+  gap: 0.72rem;
+}
+
+#authError {
+  margin: 0.75rem 0 0;
+  padding: 0.62rem 0.8rem;
+  border-radius: var(--radius-sm);
+  background: var(--live-dim);
+  border: 1px solid rgba(255, 59, 92, 0.35);
+  color: #ff99aa;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+#authError:empty {
+  display: none;
+}
+
+#switchAuth {
+  display: block;
+  margin-top: 1rem;
+  text-align: center;
+  color: var(--accent-strong);
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+#switchAuth:hover {
+  text-decoration: underline;
+}
+
+/* =========================================================
+   Responsive Breakpoints
+   ========================================================= */
+
+@media (max-width: 960px) {
+  .grid > .feed {
+    grid-column: 1 / -1;
+    grid-row: auto;
+  }
+
+  .grid > .panel:nth-child(2) {
+    grid-column: 1 / span 6;
+    grid-row: auto;
+  }
+
+  .grid > .panel:nth-child(3) {
+    grid-column: 7 / span 6;
+    grid-row: auto;
+  }
+
+  .grid > .chat,
+  .grid > .ask {
+    grid-column: 1 / -1;
+    grid-row: auto;
+  }
+
+  .balls {
+    max-height: 380px;
+  }
+}
+
+@media (max-width: 680px) {
+  header {
+    padding: 0.75rem 1rem;
+    flex-wrap: wrap;
+  }
+
+  .brand {
+    font-size: 1.12rem;
+  }
+
+  main {
+    width: calc(100% - 1.25rem);
+    margin: 0.9rem auto 2rem;
+    gap: 0.95rem;
+  }
+
+  .hero {
+    padding: 1.25rem 1.1rem;
+    border-radius: var(--radius);
+  }
+
+  .score {
+    grid-template-columns: auto 1fr;
+    grid-template-areas:
+      "teams state"
+      "runs  runs"
+      "overs rr"
+      "over  over";
+    gap: 0.5rem 0.65rem;
+  }
+
+  .teams {
+    font-size: 0.92rem;
+    flex-wrap: wrap;
+  }
+
+  .grid {
+    gap: 0.95rem;
+  }
+
+  .grid > .panel:nth-child(2),
+  .grid > .panel:nth-child(3) {
+    grid-column: 1 / -1;
+  }
+
+  .panel {
+    padding: 1rem;
+  }
+
+  .buckets button {
+    padding: 0.78rem 0.4rem;
+  }
+}

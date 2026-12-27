@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Krikbuzz Live</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+	<header>
+		<div class="brand">
+			Krikbuzz <span>Live</span>
+		</div>
+		<div id="account">
+			<button id="loginOpen">Login</button>
+			<button id="signupOpen" class="primary">Sign up</button>
+			<span id="who"></span>
+			<button id="logout" hidden>Logout</button>
+		</div>
+	</header>
+	<main>
+		<section class="hero" aria-label="Scorecard">
+			<div class="score" id="score">
+				<div class="teams">
+					INDIA <b>vs</b> AUSTRALIA
+				</div>
+				<strong id="runs">--/--</strong>
+				<div id="overs">Loading score…</div>
+				<div id="rr">Run rate —</div>
+				<div id="state">Live</div>
+				<div id="thisOver" aria-label="This over"></div>
+			</div>
+		</section>
+		<section class="grid">
+			<div class="panel feed">
+				<div class="panelhead">
+					<h2>Commentary</h2>
+				</div>
+				<div id="balls" class="balls">
+					<p class="muted">Waiting for the first delivery…</p>
+				</div>
+			</div>
+			<div class="panel">
+				<div class="panelhead">
+					<h2>Predict next over</h2>
+				</div>
+				<p class="muted" id="predictInfo">Sign in to predict runs in the
+					next over.</p>
+				<div class="buckets">
+					<button data-bucket="0">0–5</button>
+					<button data-bucket="1">6–10</button>
+					<button data-bucket="2">11+</button>
+				</div>
+				<button id="predict" class="primary wide">Submit prediction</button>
+				<p id="predictMsg" class="muted"></p>
+			</div>
+			<div class="panel">
+				<div class="panelhead">
+					<h2>Leaderboard</h2>
+				</div>
+				<ol id="leaderboard">
+					<li class="muted">No predictions yet</li>
+				</ol>
+			</div>
+			<div class="panel chat">
+				<div class="panelhead">
+					<h2>Fan chat</h2>
+					<span>BE RESPECTFUL</span>
+				</div>
+				<div id="messages" class="messages"></div>
+				<form id="chatForm">
+					<input id="chatText" maxlength="300"
+						placeholder="Share your thoughts…">
+					<button class="primary">Send</button>
+				</form>
+			</div>
+			<div class="panel ask">
+				<div class="panelhead">
+					<h2>Ask the match</h2>
+					<span>AI ASSISTANT</span>
+				</div>
+				<p class="muted">Ask questions about verified match data.</p>
+				<form id="askForm">
+					<input id="question" placeholder="What is the current score?">
+					<button class="primary">Ask</button>
+				</form>
+				<p id="answer"></p>
+			</div>
+		</section>
+	</main>
+	<dialog id="authDialog">
+	<button class="close" id="closeDialog">✕</button>
+	<h2 id="authTitle">Welcome back</h2>
+	<form id="authForm">
+		<input id="name" placeholder="Your name"><input id="email"
+			type="email" placeholder="Email" required><input
+			id="password" type="password" placeholder="Password (8+ characters)"
+			required>
+		<button class="primary wide" id="authSubmit">Login</button>
+	</form>
+	<p id="authError"></p>
+	<a href="#" id="switchAuth">Create an account</a></dialog>
+	<script src="/app.js"></script>
+</body>
+</html>
